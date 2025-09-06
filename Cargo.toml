@@ -1,0 +1,27 @@
+[package]
+name = "RustyRomanNumerals"
+version = "0.1.0"
+edition = "2024"
+authors = ["Martin Olsen<Martin.Olsen2@protonmail.com>"]
+license = "GPL-3.0-or-later"
+license-file = "LICENSE.txt"
+description = "A for-fun command-line Roman Numeral parser."
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+
+[profile.dev.package."*"]
+opt-level = 3		# Apply heavy optimization to dependencies; because
+					# this is reused (unlike src), it is inexpensive
+
+[profile.release]
+strip = true		# strip debug symbols
+lto = true			# optimize during linking, not compilation
+codegen-units = 1	# Using 1 codegen-unit enables more convoluted optimizations
+panic = "abort"		# Don't include code necessary to stack trace panics
+
+[dependencies]
+clap = "4.5.47"
