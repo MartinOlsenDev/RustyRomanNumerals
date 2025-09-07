@@ -53,6 +53,9 @@ impl RomanSequence {
     fn new() -> Self {
         RomanSequence { value: Vec::new() }
     }
+    fn with_capacity(capacity: usize) -> Self {
+        RomanSequence { value: Vec::with_capacity(capacity) }
+    }
 }
 
 impl TryFrom<i64> for RomanSequence {
@@ -79,7 +82,7 @@ impl TryFrom<i64> for RomanSequence {
             .rev();
 
         Ok(rev_additives
-            .fold((RomanSequence::new(), value), |mut acc, x| {
+            .fold((RomanSequence::with_capacity(9), value), |mut acc, x| {
                 let roman_value = roman_pair_to_digit(x);
                 let count = acc.1 / roman_value;
                 for _ in 0..count {
