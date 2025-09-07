@@ -25,3 +25,4 @@ panic = "abort"		# Don't include code necessary to stack trace panics
 
 [dependencies]
 clap = "4.5.47"
+strum = {version = "0.27.2", features = ["derive"] }
