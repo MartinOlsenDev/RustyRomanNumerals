@@ -61,8 +61,7 @@ impl TryFrom<i64> for RomanSequence {
         if value > 3_999 || value < 1 {
             return Err(AppError::ArabicBounds);
         }
-        let mut value =
-            u64::try_from(value).expect("Value between 1 and 3_999 should fit inside u64.");
+        let value = u64::try_from(value).expect("Value between 1 and 3_999 should fit inside u64.");
 
         let roman_pair_to_digit = |(lesser, greater): (Option<RomanNumeral>, RomanNumeral)| {
             u64::from(
@@ -74,20 +73,21 @@ impl TryFrom<i64> for RomanSequence {
         let make_maybe_slice =
             |(lesser, greater): (Option<RomanNumeral>, RomanNumeral)| [lesser, Some(greater)];
 
-        let mut output = RomanSequence::new();
-
         let mut rev_additives = RomanNumeral::additives()
             .collect::<Vec<(Option<RomanNumeral>, RomanNumeral)>>()
             .into_iter()
             .rev();
-        while let Some(additive) = rev_additives.next() {
-            let roman_value = roman_pair_to_digit(additive);
-            while roman_value <= value {
-                output.extend_with_slice_of_maybe(&make_maybe_slice(additive));
-                value -= roman_value;
-            }
-        }
-        Ok(output)
+
+        Ok(rev_additives
+            .fold((RomanSequence::new(), value), |mut acc, x| {
+                let roman_value = roman_pair_to_digit(x);
+                let count = acc.1 / roman_value;
+                for _ in 0..count {
+                    acc.0.extend_with_slice_of_maybe(&make_maybe_slice(x));
+                }
+                (acc.0, acc.1 - (count * roman_value))
+            })
+            .0)
     }
 }
 impl From<RomanSequence> for u16 {
