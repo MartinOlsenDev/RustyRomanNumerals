@@ -3,4 +3,5 @@ pub enum AppError {
     RomanParse,
     ArabicParse,
     ArabicBounds,
+    NoInputNumeral,
 }
