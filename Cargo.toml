@@ -5,7 +5,8 @@ edition = "2024"
 authors = ["Martin Olsen<Martin.Olsen2@protonmail.com>"]
 license = "GPL-3.0-or-later"
 license-file = "LICENSE.txt"
-description = "A for-fun command-line Roman Numeral parser."
+description = "A for-fun command-line Roman Numeral converter."
+repository = "https://github.com/MartinOlsenDev/RustyRomanNumerals"
 
 [lints.rust]
 unsafe_code = "forbid"
@@ -24,5 +25,5 @@ codegen-units = 1	# Using 1 codegen-unit enables more convoluted optimizations
 panic = "abort"		# Don't include code necessary to stack trace panics
 
 [dependencies]
-clap = "4.5.47"
+clap = { version = "4.5.47", features = ["derive"] }
 strum = {version = "0.27.2", features = ["derive"] }
