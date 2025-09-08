@@ -55,6 +55,8 @@ struct Cli {
     /// Convert from Arabic numerals to Roman numerals
     #[arg(short = 'a', group = "mode")]
     arabic_to_roman: bool,
-    /// Numeral to convert
+    /// Numeral to convert; without a mode option, this
+    /// program will attempt to intelligently decide
+    /// which mode should be used
     numeral: Option<String>,
 }
