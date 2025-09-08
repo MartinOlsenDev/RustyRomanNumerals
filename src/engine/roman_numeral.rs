@@ -1,6 +1,5 @@
 use std::iter;
 
-use strum;
 use strum::IntoEnumIterator;
 
 /// A representation of a single Roman Numeral (I, V, X, etc.)

@@ -7,7 +7,7 @@ use std::borrow::Cow;
 
 use clap::{Parser};
 
-const LICENSE_TEXT: &'static str = include_str!("../LICENSE");
+const LICENSE_TEXT: &str = include_str!("../LICENSE");
 
 fn main() {
     let cli = Cli::parse();
@@ -24,11 +24,11 @@ fn main() {
     };
 
     let maybe_output_string = if cli.arabic_to_roman {
-        arabic_string_to_roman_string(&numeral)
+        arabic_string_to_roman_string(numeral)
     } else if cli.roman_to_arabic {
-        roman_string_to_arabic_string(&numeral)
+        roman_string_to_arabic_string(numeral)
     } else {
-        arabic_string_to_roman_string(&numeral).or_else(|_| roman_string_to_arabic_string(&numeral))
+        arabic_string_to_roman_string(numeral).or_else(|_| roman_string_to_arabic_string(numeral))
     };
 
     let output_string: Cow<'_, str> = match maybe_output_string {

@@ -63,7 +63,7 @@ impl RomanSequence {
 impl TryFrom<i64> for RomanSequence {
     type Error = AppError;
     fn try_from(value: i64) -> Result<Self, Self::Error> {
-        if value > 3_999 || value < 1 {
+        if !(1..4_000).contains(&value) {
             return Err(AppError::ArabicBounds);
         }
         let value = u64::try_from(value).expect("Value between 1 and 3_999 should fit inside u64.");

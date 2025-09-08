@@ -17,7 +17,7 @@ pub mod prelude {
     #[allow(dead_code)]
     pub fn roman_string_to_arabic_string(s: &str) -> Result<String, AppError> {
         s.parse::<RomanSequence>()
-            .map(|x| u16::from(x))
+            .map(u16::from)
             .map(|x| x.to_string())
     }
 }
