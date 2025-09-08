@@ -2,7 +2,7 @@ use std::fmt::Display;
 use std::str::FromStr;
 use std::string::ToString;
 
-use super::app_error::AppError;
+use super::AppError;
 use super::roman_numeral::*;
 
 /// A sequence (or string) of Roman Numerals in left-to-right order

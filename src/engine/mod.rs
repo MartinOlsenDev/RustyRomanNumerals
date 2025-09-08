@@ -1,11 +1,12 @@
-mod app_error;
 mod roman_numeral;
 mod roman_sequence;
 
+use crate::AppError;
+
 pub mod prelude {
+    pub use crate::app_error::AppError;
     use super::roman_sequence::RomanSequence;
 
-    pub use super::app_error::AppError;
     #[allow(dead_code)]
     pub fn arabic_string_to_roman_string(s: &str) -> Result<String, AppError> {
         s.parse::<i64>()
