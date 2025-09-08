@@ -15,11 +15,13 @@ fn main() {
         println!("{}", LICENSE_TEXT);
     }
 
-    if let None = cli.numeral {
-        println!("Usage of this mode requires a numeral input.");
-        std::process::exit(-1);
-    }
-    let numeral = cli.numeral.expect("None precluded by previous code.");
+    let numeral = match cli.numeral {
+        None => {
+            println!("Usage of this mode requires a numeral input.");
+            std::process::exit(-1);
+        }
+        Some(ref numeral) => numeral,
+    };
 
     let maybe_output_string = if cli.arabic_to_roman {
         arabic_string_to_roman_string(&numeral)
@@ -27,12 +29,11 @@ fn main() {
         roman_string_to_arabic_string(&numeral)
     } else {
         arabic_string_to_roman_string(&numeral).or_else(|_| roman_string_to_arabic_string(&numeral))
-    }
-    .map(|s| Cow::from(s));
+    };
 
-    let output_string: &Cow<'_, str> = match &maybe_output_string {
-        Ok(s) => s,
-        Err(e) => &Cow::from("The app had a problem."),
+    let output_string: Cow<'_, str> = match &maybe_output_string {
+        Ok(s) => Cow::from(s),
+        Err(e) => Cow::from("The app had a problem."),
     };
     println!("{}", output_string);
     match maybe_output_string {
