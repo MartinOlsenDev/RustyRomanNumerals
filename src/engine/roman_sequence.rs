@@ -54,7 +54,9 @@ impl RomanSequence {
         RomanSequence { value: Vec::new() }
     }
     fn with_capacity(capacity: usize) -> Self {
-        RomanSequence { value: Vec::with_capacity(capacity) }
+        RomanSequence {
+            value: Vec::with_capacity(capacity),
+        }
     }
 }
 
