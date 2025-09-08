@@ -78,7 +78,7 @@ impl TryFrom<i64> for RomanSequence {
         let make_maybe_slice =
             |(lesser, greater): (Option<RomanNumeral>, RomanNumeral)| [lesser, Some(greater)];
 
-        let mut rev_additives = RomanNumeral::additives()
+        let rev_additives = RomanNumeral::additives()
             .collect::<Vec<(Option<RomanNumeral>, RomanNumeral)>>()
             .into_iter()
             .rev();

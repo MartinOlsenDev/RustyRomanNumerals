@@ -5,7 +5,7 @@ use engine::prelude::*;
 
 use std::borrow::Cow;
 
-use clap::{Parser, ValueEnum};
+use clap::{Parser};
 
 const LICENSE_TEXT: &'static str = include_str!("../LICENSE");
 
