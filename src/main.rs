@@ -13,6 +13,7 @@ fn main() {
     let cli = Cli::parse();
     if cli.license {
         println!("{}", LICENSE_TEXT);
+        std::process::exit(0);
     }
 
     let numeral = match cli.numeral {
