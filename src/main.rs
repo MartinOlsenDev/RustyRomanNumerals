@@ -17,7 +17,7 @@ fn main() {
 
     let numeral = match cli.numeral {
         None => {
-            println!("Usage of this mode requires a numeral input.");
+            eprintln!("RustyRomanNumeral: Missing operand\nTry 'RustyRomanNumeral --help' for more information.");
             std::process::exit(-1);
         }
         Some(ref numeral) => numeral,
@@ -31,9 +31,9 @@ fn main() {
         arabic_string_to_roman_string(&numeral).or_else(|_| roman_string_to_arabic_string(&numeral))
     };
 
-    let output_string: Cow<'_, str> = match &maybe_output_string {
-        Ok(s) => Cow::from(s),
-        Err(e) => Cow::from("The app had a problem."),
+    let output_string: Cow<'_, str> = match maybe_output_string {
+        Ok(ref s) => Cow::from(s),
+        Err(_) => Cow::from("The app had a problem."),
     };
     println!("{}", output_string);
     match maybe_output_string {
