@@ -8,9 +8,13 @@ use clap::Parser;
 
 const LICENSE_TEXT: &str = include_str!("../LICENSE");
 
+pub fn run() -> Result<(), AppError> {
+    Cli::run()
+}
+
 #[derive(Parser)]
 #[command(version, about, long_about = None, after_help = "Source code at: https://github.com/MartinOlsenDev/RustyRomanNumerals")]
-pub struct Cli {
+struct Cli {
     /// Show the license file
     #[arg(long)]
     license: bool,
@@ -27,7 +31,7 @@ pub struct Cli {
 }
 
 impl Cli {
-    pub fn run() -> Result <(), AppError> {
+    fn run() -> Result <(), AppError> {
         let cli = Cli::parse();
         if cli.license {
             println!("{}", LICENSE_TEXT);
