@@ -46,7 +46,10 @@ impl Cli {
             roman_string_to_arabic_string(&numeral)
         } else {
             arabic_string_to_roman_string(&numeral)
-                .or_else(|_| roman_string_to_arabic_string(&numeral))
+                .or_else(|e| match e {
+                    AppError::ArabicBounds => return Err(e),
+                    _ => roman_string_to_arabic_string(&numeral),
+                })
                 .map_err(|_| AppError::EitherParse)
         }?;
 
