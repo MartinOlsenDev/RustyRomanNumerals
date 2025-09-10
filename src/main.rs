@@ -1,5 +1,5 @@
-mod app_error;
 mod app;
+mod app_error;
 mod engine;
 
 use app_error::AppError;

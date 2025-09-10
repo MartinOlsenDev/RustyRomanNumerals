@@ -1,5 +1,5 @@
-use super::engine;
 use super::app_error;
+use super::engine;
 
 use app_error::AppError;
 use engine::prelude::*;
@@ -31,7 +31,7 @@ struct Cli {
 }
 
 impl Cli {
-    fn run() -> Result <(), AppError> {
+    fn run() -> Result<(), AppError> {
         let cli = Cli::parse();
         if cli.license {
             println!("{}", LICENSE_TEXT);
