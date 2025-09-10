@@ -6,7 +6,7 @@ use std::process::ExitCode;
 
 fn main() -> ExitCode {
     if let Err(error) = app::Cli::run() {
-        println!("{}", error.error_message());
+        eprintln!("{}", error.error_message());
         return ExitCode::FAILURE;
     }
     ExitCode::SUCCESS
