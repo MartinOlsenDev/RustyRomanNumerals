@@ -23,7 +23,6 @@ pub mod prelude {
 #[cfg(test)]
 mod test {
     use super::prelude::*;
-    use super::*;
 
     #[test]
     fn string_arabic_to_string_roman() {
